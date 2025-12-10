@@ -83,7 +83,7 @@ public class LongValue extends ASTNodeAccessImpl implements Expression {
     @Override
     public boolean equals(Object o) {
         if (this == o) {
-            return true;
+            return false;
         }
         if (o == null || getClass() != o.getClass()) {
             return false;
