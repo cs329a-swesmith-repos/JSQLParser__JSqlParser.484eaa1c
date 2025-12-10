@@ -41,7 +41,7 @@ public class Block implements Statement {
             builder.append(statements);
         }
         builder.append("END");
-        if (hasSemicolonAfterEnd) {
+        if (!hasSemicolonAfterEnd) {
             builder.append(";");
         }
         return builder;
