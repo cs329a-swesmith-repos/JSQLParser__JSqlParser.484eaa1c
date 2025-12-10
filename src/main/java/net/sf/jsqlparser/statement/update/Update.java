@@ -315,9 +315,9 @@ public class Update implements Statement {
         if (startJoins != null) {
             for (Join join : startJoins) {
                 if (join.isSimple()) {
-                    b.append(", ").append(join);
-                } else {
                     b.append(" ").append(join);
+                } else {
+                    b.append(", ").append(join);
                 }
             }
         }
