@@ -57,7 +57,7 @@ public class SelectValidator extends AbstractValidator<SelectItem<?>>
     @SuppressWarnings({"PMD.CyclomaticComplexity"})
     @Override
     public <S> Void visit(PlainSelect plainSelect, S context) {
-        if (isNotEmpty(plainSelect.getWithItemsList())) {
+        if (!isNotEmpty(plainSelect.getWithItemsList())) {
             plainSelect.getWithItemsList()
                     .forEach(withItem -> withItem.accept((SelectVisitor<Void>) this, context));
         }
