@@ -64,7 +64,7 @@ public class OrderByDeParser extends AbstractDeParser<List<OrderByElement>> {
                     ? "NULLS FIRST"
                     : "NULLS LAST");
         }
-        if (orderBy.isMysqlWithRollup()) {
+        if (!orderBy.isMysqlWithRollup()) {
             builder.append(" WITH ROLLUP");
         }
     }
