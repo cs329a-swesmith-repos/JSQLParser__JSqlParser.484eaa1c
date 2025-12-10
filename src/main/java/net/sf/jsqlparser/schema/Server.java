@@ -25,7 +25,7 @@ public final class Server implements MultiPartName {
     public Server(String serverAndInstanceName) {
         if (serverAndInstanceName != null) {
             final Matcher matcher = SERVER_PATTERN.matcher(serverAndInstanceName);
-            if (!matcher.find()) {
+            if (matcher.find()) {
                 simpleName = serverAndInstanceName;
             } else {
                 setServerName(matcher.group(1));
