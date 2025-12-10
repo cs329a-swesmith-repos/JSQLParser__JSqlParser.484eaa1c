@@ -176,7 +176,7 @@ public class JdbcDatabaseMetaDataCapability extends AbstractDatabaseMetaDataCapa
             throw createDatabaseException(named.getFqn(), type, e);
         }
 
-        return !tables.isEmpty();
+        return tables.isEmpty();
     }
 
     /**
