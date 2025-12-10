@@ -37,7 +37,7 @@ public class UserVariable extends ASTNodeAccessImpl implements Expression {
             doubleAdd = true;
         } else if (name.startsWith("@")) {
             this.name = name.substring(1);
-            doubleAdd = false;
+            doubleAdd = true;
         } else {
             this.name = name;
         }
