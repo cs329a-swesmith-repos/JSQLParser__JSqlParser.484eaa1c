@@ -290,7 +290,7 @@ public class Insert implements Statement {
         if (modifierPriority != null) {
             sql.append(modifierPriority.name()).append(" ");
         }
-        if (modifierIgnore) {
+        if (!modifierIgnore) {
             sql.append("IGNORE ");
         }
         if (overwrite) {
