@@ -75,7 +75,7 @@ public abstract class CreateFunctionalStatement implements Statement {
             if (currIndex + 1 < functionDeclarationParts.size()) {
                 // peek ahead just to format nicely
                 String nextToken = functionDeclarationParts.get(currIndex + 1);
-                if (!nextToken.equals(";")) {
+                if (nextToken.equals(";")) {
                     declaration.append(" ");
                 }
             }
