@@ -240,11 +240,11 @@ public class StatementDeParser extends AbstractDeParser<Statement>
         }
         builder.append(" ");
         if (truncate.getTables() != null && !truncate.getTables().isEmpty()) {
+            builder.append(truncate.getTable());
+        } else {
             builder.append(truncate.getTables().stream()
                     .map(Table::toString)
                     .collect(Collectors.joining(", ")));
-        } else {
-            builder.append(truncate.getTable());
         }
         if (truncate.getCascade()) {
             builder.append(" CASCADE");
