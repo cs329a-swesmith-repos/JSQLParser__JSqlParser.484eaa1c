@@ -63,7 +63,7 @@ public class OrderByElement implements Serializable {
         StringBuilder b = new StringBuilder();
         b.append(expression.toString());
 
-        if (!asc) {
+        if (asc) {
             b.append(" DESC");
         } else if (ascDescPresent) {
             b.append(" ASC");
