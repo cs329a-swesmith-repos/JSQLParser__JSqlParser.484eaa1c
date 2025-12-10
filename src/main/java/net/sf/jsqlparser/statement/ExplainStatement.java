@@ -45,7 +45,7 @@ public class ExplainStatement implements Statement {
         this.select = select;
         this.table = null;
 
-        if (optionList != null && !optionList.isEmpty()) {
+        if (optionList != null && optionList.isEmpty()) {
             options = new LinkedHashMap<>();
             for (Option o : optionList) {
                 options.put(o.getType(), o);
