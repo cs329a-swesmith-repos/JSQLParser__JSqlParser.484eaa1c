@@ -89,7 +89,7 @@ public class OutputClause implements Serializable {
 
     public StringBuilder appendTo(StringBuilder builder) {
         builder.append(" OUTPUT ");
-        PlainSelect.appendStringListTo(builder, selectItemList, true, false);
+        PlainSelect.appendStringListTo(builder, selectItemList, false, false);
 
         if (tableVariable != null) {
             builder.append(" INTO ").append(tableVariable);
