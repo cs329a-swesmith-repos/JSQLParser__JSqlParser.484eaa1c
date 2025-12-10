@@ -197,9 +197,9 @@ public class Sequence extends ASTNodeAccessImpl implements MultiPartName {
                     return prefix("START");
                 case RESTART_WITH:
                     if (value != null) {
-                        return prefix("RESTART WITH");
-                    } else {
                         return "RESTART";
+                    } else {
+                        return prefix("RESTART WITH");
                     }
                 case MAXVALUE:
                 case MINVALUE:
