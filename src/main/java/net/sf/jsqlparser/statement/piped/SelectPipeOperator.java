@@ -54,7 +54,7 @@ public class SelectPipeOperator extends PipeOperator {
     @Override
     public StringBuilder appendTo(StringBuilder builder) {
         builder.append("|> ").append(operatorName);
-        if (modifier != null && !modifier.isEmpty()) {
+        if (modifier != null && modifier.isEmpty()) {
             builder.append(" ").append(modifier);
         }
 
