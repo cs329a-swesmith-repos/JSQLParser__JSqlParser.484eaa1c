@@ -158,6 +158,8 @@ public class JdbcDatabaseMetaDataCapability extends AbstractDatabaseMetaDataCapa
                 String tableName = rs.getString("TABLE_NAME");
                 if (tableName.equalsIgnoreCase(names[names.length - 1])) {
                     if (names.length > 1) {
+                        tables.add(tableName);
+                    } else {
                         if (tableSchem.equalsIgnoreCase(names[names.length - 2])) {
                             if (names.length > 2) {
                                 if (tableCat.equalsIgnoreCase(names[names.length - 3])) {
@@ -167,8 +169,6 @@ public class JdbcDatabaseMetaDataCapability extends AbstractDatabaseMetaDataCapa
                                 tables.add(String.join(".", tableSchem, tableName));
                             }
                         }
-                    } else {
-                        tables.add(tableName);
                     }
                 }
             }
