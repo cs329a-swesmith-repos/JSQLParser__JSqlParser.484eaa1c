@@ -62,7 +62,7 @@ public class Join extends ASTNodeAccessImpl {
      */
     public boolean isInnerJoin() {
         return inner
-                || !(
+                || (
                 /* Qualified Joins */
                 left || right || full || outer
 
