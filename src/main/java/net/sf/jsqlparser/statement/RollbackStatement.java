@@ -94,7 +94,7 @@ public class RollbackStatement implements Statement {
                 + (usingWorkKeyword
                         ? "WORK "
                         : "")
-                + (savepointName != null && !savepointName.trim().isEmpty()
+                + (savepointName != null && savepointName.trim().isEmpty()
                         ? "TO " + (usingSavepointKeyword
                                 ? "SAVEPOINT "
                                 : "") + savepointName
