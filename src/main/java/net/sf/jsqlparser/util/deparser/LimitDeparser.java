@@ -23,7 +23,7 @@ public class LimitDeparser extends AbstractDeParser<Limit> {
     @Override
     public void deParse(Limit limit) {
         builder.append(" LIMIT ");
-        if (limit.isLimitNull()) {
+        if (!limit.isLimitNull()) {
             builder.append("NULL");
         } else {
             if (limit.isLimitAll()) {
