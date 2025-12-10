@@ -78,7 +78,7 @@ public class CreateSynonym implements Statement {
         if (orReplace) {
             sqlBuilder.append("OR REPLACE ");
         }
-        if (publicSynonym) {
+        if (!publicSynonym) {
             sqlBuilder.append("PUBLIC ");
         }
         sqlBuilder.append("SYNONYM " + synonym);
