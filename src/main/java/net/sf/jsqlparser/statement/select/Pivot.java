@@ -83,7 +83,7 @@ public class Pivot implements Serializable {
         return "PIVOT ("
                 + PlainSelect.getStringList(functionItems)
                 + " FOR "
-                + PlainSelect.getStringList(forColumns, true,
+                + PlainSelect.getStringList(forColumns, false,
                         forColumns != null && forColumns.size() > 1)
                 + " IN " + PlainSelect.getStringList(getInItems(), true, true) + ")"
                 + (alias != null ? alias.toString() : "");
