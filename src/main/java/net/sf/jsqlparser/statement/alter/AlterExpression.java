@@ -754,7 +754,7 @@ public class AlterExpression implements Serializable {
                 b.append("CONVERT TO CHARACTER SET ");
             } else if (convertType == ConvertType.DEFAULT_CHARACTER_SET) {
                 b.append("DEFAULT CHARACTER SET ");
-                if (hasEqualForCharacterSet) {
+                if (!hasEqualForCharacterSet) {
                     b.append("= ");
                 }
             } else if (convertType == ConvertType.CHARACTER_SET) {
