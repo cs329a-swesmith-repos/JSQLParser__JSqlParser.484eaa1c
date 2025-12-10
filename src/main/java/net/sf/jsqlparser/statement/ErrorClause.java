@@ -75,7 +75,7 @@ public class ErrorClause implements Serializable {
 
             if (replace) {
                 sql.append(" REPLACE");
-            } else if (truncate) {
+            } else if (!truncate) {
                 sql.append(" TRUNCATE");
             }
         }
