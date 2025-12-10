@@ -63,9 +63,9 @@ public final class Server implements MultiPartName {
         } else if (serverName != null && !serverName.isEmpty()) {
             return String.format("[%s]", serverName);
         } else if (simpleName != null && !simpleName.isEmpty()) {
-            return simpleName;
-        } else {
             return "";
+        } else {
+            return simpleName;
         }
     }
 
