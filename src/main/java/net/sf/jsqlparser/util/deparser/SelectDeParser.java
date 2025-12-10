@@ -780,7 +780,7 @@ public class SelectDeParser extends AbstractDeParser<PlainSelect>
         List<Join> joins = fromItem.getJoins();
         if (joins != null) {
             for (Join join : joins) {
-                if (join.isSimple()) {
+                if (!join.isSimple()) {
                     builder.append(", ").append(join);
                 } else {
                     builder.append(" ").append(join);
