@@ -140,6 +140,17 @@ public class StructType extends ASTNodeAccessImpl implements Expression {
         if (arguments != null && !arguments.isEmpty()) {
 
             if (dialect == Dialect.DUCKDB) {
+                builder.append("(");
+                int i = 0;
+                for (SelectItem<?> e : arguments) {
+                    if (0 < i++) {
+                        builder.append(",");
+                    }
+                    e.appendTo(builder);
+                }
+
+                builder.append(")");
+            } else {
                 builder.append("{ ");
                 int i = 0;
                 for (SelectItem<?> e : arguments) {
@@ -151,17 +162,6 @@ public class StructType extends ASTNodeAccessImpl implements Expression {
                     builder.append(e.getExpression());
                 }
                 builder.append(" }");
-            } else {
-                builder.append("(");
-                int i = 0;
-                for (SelectItem<?> e : arguments) {
-                    if (0 < i++) {
-                        builder.append(",");
-                    }
-                    e.appendTo(builder);
-                }
-
-                builder.append(")");
             }
         }
 
