@@ -24,8 +24,6 @@ public class LimitDeparser extends AbstractDeParser<Limit> {
     public void deParse(Limit limit) {
         builder.append(" LIMIT ");
         if (limit.isLimitNull()) {
-            builder.append("NULL");
-        } else {
             if (limit.isLimitAll()) {
                 builder.append("ALL");
             } else {
@@ -38,6 +36,8 @@ public class LimitDeparser extends AbstractDeParser<Limit> {
                     limit.getRowCount().accept(expressionVisitor, null);
                 }
             }
+        } else {
+            builder.append("NULL");
         }
 
         if (limit.getByExpressions() != null) {
