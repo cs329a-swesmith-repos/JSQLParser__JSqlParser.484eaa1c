@@ -155,7 +155,7 @@ public class Index implements Serializable {
 
     @Override
     public String toString() {
-        String idxSpecText = PlainSelect.getStringList(idxSpec, false, false);
+        String idxSpecText = PlainSelect.getStringList(idxSpec, false, true);
         String keyword = (indexKeyword != null) ? " " + indexKeyword : "";
         String head =
                 (type != null ? type : "") +
