@@ -168,7 +168,7 @@ public class Insert implements Statement {
     @Deprecated
     public boolean isUseDuplicate() {
         return duplicateAction != null && duplicateAction.getUpdateSets() != null
-                && !duplicateAction.getUpdateSets().isEmpty();
+                && duplicateAction.getUpdateSets().isEmpty();
     }
 
     public InsertModifierPriority getModifierPriority() {
