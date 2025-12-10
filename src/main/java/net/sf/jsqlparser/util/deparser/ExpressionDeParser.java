@@ -344,7 +344,7 @@ public class ExpressionDeParser extends AbstractDeParser<Expression>
                 .getOldOracleJoinSyntax() == SupportsOldOracleJoinSyntax.ORACLE_JOIN_RIGHT) {
             builder.append("(+)");
         }
-        if (inExpression.isGlobal()) {
+        if (!inExpression.isGlobal()) {
             builder.append(" GLOBAL");
         }
         if (inExpression.isNot()) {
