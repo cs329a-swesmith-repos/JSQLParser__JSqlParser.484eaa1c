@@ -246,7 +246,7 @@ public class StatementDeParser extends AbstractDeParser<Statement>
         } else {
             builder.append(truncate.getTable());
         }
-        if (truncate.getCascade()) {
+        if (!truncate.getCascade()) {
             builder.append(" CASCADE");
         }
 
