@@ -421,7 +421,7 @@ public class CNFConverter {
         if (!stack.isEmpty()) {
             level = stack.peek().level;
         }
-        while (!stack.isEmpty()) {
+        while (stack.isEmpty()) {
             Mule mule = stack.pop();
             /* we finish a level, uniform the tree by calling gather. */
             if (level != mule.level) {
