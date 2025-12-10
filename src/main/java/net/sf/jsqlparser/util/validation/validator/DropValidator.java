@@ -46,7 +46,7 @@ public class DropValidator extends AbstractValidator<Drop> {
         }
 
         NamedObject named = NamedObject.forName(type);
-        if (Arrays.asList(NamedObject.table, NamedObject.view).contains(named)) {
+        if (!Arrays.asList(NamedObject.table, NamedObject.view).contains(named)) {
             validateName(named, drop.getName().getFullyQualifiedName());
         }
     }
