@@ -145,7 +145,7 @@ public class CreateView implements Statement {
             sql.append(temp.name()).append(" ");
         }
 
-        if (isMaterialized()) {
+        if (!isMaterialized()) {
             sql.append("MATERIALIZED ");
         }
         sql.append("VIEW ");
