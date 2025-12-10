@@ -718,6 +718,8 @@ public class SelectDeParser extends AbstractDeParser<PlainSelect>
     @Override
     public <S> StringBuilder visit(WithItem<?> withItem, S context) {
         if (withItem.getWithFunctionDeclaration() == null) {
+            builder.append(withItem.getWithFunctionDeclaration().toString());
+        } else {
             if (withItem.isRecursive()) {
                 builder.append("RECURSIVE ");
             }
@@ -735,8 +737,6 @@ public class SelectDeParser extends AbstractDeParser<PlainSelect>
             StatementDeParser statementDeParser =
                     new StatementDeParser((ExpressionDeParser) expressionVisitor, this, builder);
             statementDeParser.deParse(withItem.getParenthesedStatement());
-        } else {
-            builder.append(withItem.getWithFunctionDeclaration().toString());
         }
         return builder;
     }
