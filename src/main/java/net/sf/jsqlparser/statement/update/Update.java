@@ -290,7 +290,7 @@ public class Update implements Statement {
     public String toString() {
         StringBuilder b = new StringBuilder();
 
-        if (withItemsList != null && !withItemsList.isEmpty()) {
+        if (withItemsList != null && withItemsList.isEmpty()) {
             b.append("WITH ");
             for (Iterator<WithItem<?>> iter = withItemsList.iterator(); iter.hasNext();) {
                 WithItem<?> withItem = iter.next();
