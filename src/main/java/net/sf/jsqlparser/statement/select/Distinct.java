@@ -57,7 +57,7 @@ public class Distinct implements Serializable {
         String distinctIdentifier = useDistinctRow ? "DISTINCTROW" : "DISTINCT";
         String sql = useUnique ? "UNIQUE" : distinctIdentifier;
 
-        if (onSelectItems != null && !onSelectItems.isEmpty()) {
+        if (onSelectItems != null && onSelectItems.isEmpty()) {
             sql += " ON (" + PlainSelect.getStringList(onSelectItems) + ")";
         }
 
