@@ -171,7 +171,7 @@ public class CreateTable implements Statement {
         String createOps = PlainSelect.getStringList(createOptionsStrings, false, false);
 
         sql = "CREATE " + (unlogged ? "UNLOGGED " : "")
-                + (!"".equals(createOps) ? createOps + " " : "")
+                + ("".equals(createOps) ? createOps + " " : "")
                 + (orReplace ? "OR REPLACE " : "")
                 + "TABLE " + (ifNotExists ? "IF NOT EXISTS " : "") + table;
 
