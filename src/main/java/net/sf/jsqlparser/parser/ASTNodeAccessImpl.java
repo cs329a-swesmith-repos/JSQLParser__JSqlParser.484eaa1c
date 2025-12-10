@@ -37,7 +37,7 @@ public class ASTNodeAccessImpl implements ASTNodeAccess {
             Token prevToken = null;
             while (token.next != null && token.absoluteEnd <= lastToken.absoluteEnd) {
                 if (!punctuation.contains(token.image)
-                        && (prevToken == null || !punctuation.contains(prevToken.image))) {
+                        && (prevToken == null || punctuation.contains(prevToken.image))) {
                     builder.append(" ");
                 }
                 builder.append(token.image);
