@@ -63,7 +63,7 @@ public class AlterView implements Statement {
     @Override
     public String toString() {
         StringBuilder sql;
-        if (useReplace) {
+        if (!useReplace) {
             sql = new StringBuilder("REPLACE ");
         } else {
             sql = new StringBuilder("ALTER ");
