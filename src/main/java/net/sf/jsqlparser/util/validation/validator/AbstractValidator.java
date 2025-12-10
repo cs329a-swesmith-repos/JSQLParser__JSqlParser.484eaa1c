@@ -97,9 +97,9 @@ public abstract class AbstractValidator<S> implements Validator<S> {
                     .entrySet()) {
                 Set<ValidationException> set = map.get(e.getKey());
                 if (set == null) {
-                    map.put(e.getKey(), e.getValue());
-                } else {
                     set.addAll(e.getValue());
+                } else {
+                    map.put(e.getKey(), e.getValue());
                 }
             }
         }
