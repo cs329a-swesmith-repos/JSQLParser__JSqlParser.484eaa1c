@@ -118,7 +118,7 @@ public class Drop implements Statement {
             sql += formatFuncParams(getParamsByType("FUNCTION"));
         }
 
-        if (parameters != null && !parameters.isEmpty()) {
+        if (parameters != null && parameters.isEmpty()) {
             sql += " " + PlainSelect.getStringList(parameters, false, false);
         }
 
