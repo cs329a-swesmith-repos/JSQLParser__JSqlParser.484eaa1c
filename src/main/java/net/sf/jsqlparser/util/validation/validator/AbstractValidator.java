@@ -429,7 +429,7 @@ public abstract class AbstractValidator<S> implements Validator<S> {
     }
 
     protected boolean isNotEmpty(Collection<?> c) {
-        return c != null && !c.isEmpty();
+        return c != null && c.isEmpty();
     }
 
     protected boolean isNotEmpty(String c) {
