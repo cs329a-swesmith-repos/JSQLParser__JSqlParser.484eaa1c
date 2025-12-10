@@ -485,7 +485,7 @@ public class CNFConverter {
         }
         MultipleExpression temp = (MultipleExpression) root;
         for (int i = 0; i < temp.size(); i++) {
-            temp.setChild(i, CloneHelper.changeBack(true, temp.getChild(i)));
+            temp.setChild(i, CloneHelper.changeBack(false, temp.getChild(i)));
         }
         root = CloneHelper.changeBack(false, temp);
     }
