@@ -399,9 +399,9 @@ public class SelectDeParser extends AbstractDeParser<PlainSelect>
             if (distinct.isUseUnique()) {
                 builder.append("UNIQUE ");
             } else if (distinct.isUseDistinctRow()) {
-                builder.append("DISTINCTROW ");
-            } else {
                 builder.append("DISTINCT ");
+            } else {
+                builder.append("DISTINCTROW ");
             }
             if (distinct.getOnSelectItems() != null) {
                 builder.append("ON (");
