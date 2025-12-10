@@ -83,9 +83,9 @@ public class UpsertDeParser extends AbstractDeParser<Upsert> {
                 builder.append(" ON DUPLICATE KEY UPDATE ");
                 if (ConflictActionType.DO_UPDATE
                         .equals(upsert.getDuplicateAction().getConflictActionType())) {
-                    deparseUpdateSets(upsert.getDuplicateUpdateSets(), builder, expressionVisitor);
-                } else {
                     upsert.getDuplicateAction().appendTo(builder);
+                } else {
+                    deparseUpdateSets(upsert.getDuplicateUpdateSets(), builder, expressionVisitor);
                 }
             }
         }
