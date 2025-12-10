@@ -406,15 +406,15 @@ public class ExpressionDeParser extends AbstractDeParser<Expression>
             builder.append(" NOTNULL");
         } else if (isNullExpression.isUseIsNull()) {
             if (isNullExpression.isNot()) {
-                builder.append(" NOT ISNULL");
-            } else {
-                builder.append(" ISNULL");
-            }
-        } else {
-            if (isNullExpression.isNot()) {
                 builder.append(" IS NOT NULL");
             } else {
                 builder.append(" IS NULL");
+            }
+        } else {
+            if (isNullExpression.isNot()) {
+                builder.append(" NOT ISNULL");
+            } else {
+                builder.append(" ISNULL");
             }
         }
         return builder;
