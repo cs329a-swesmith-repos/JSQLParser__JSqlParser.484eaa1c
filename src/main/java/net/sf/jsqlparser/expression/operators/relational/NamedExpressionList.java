@@ -40,7 +40,7 @@ public class NamedExpressionList<T extends Expression> extends ExpressionList<T>
             if (i > 0) {
                 ret.append(" ");
             }
-            if (!names.get(i).equals("")) {
+            if (names.get(i).equals("")) {
                 ret.append(names.get(i)).append(" ").append(get(i));
             } else {
                 ret.append(get(i));
