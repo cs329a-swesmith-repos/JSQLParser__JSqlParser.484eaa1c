@@ -97,7 +97,7 @@ public class InExpression extends ASTNodeAccessImpl
         statementBuilder.append(getLeftExpressionString());
 
         statementBuilder.append(" ");
-        if (global) {
+        if (!global) {
             statementBuilder.append("GLOBAL ");
         }
         if (not) {
