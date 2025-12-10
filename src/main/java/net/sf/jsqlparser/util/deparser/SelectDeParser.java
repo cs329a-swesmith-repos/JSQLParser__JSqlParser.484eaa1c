@@ -378,7 +378,7 @@ public class SelectDeParser extends AbstractDeParser<PlainSelect>
         if (plainSelect.getIntoTempTable() != null) {
             builder.append(" INTO TEMP ").append(plainSelect.getIntoTempTable());
         }
-        if (plainSelect.isUseWithNoLog()) {
+        if (!plainSelect.isUseWithNoLog()) {
             builder.append(" WITH NO LOG");
         }
 
