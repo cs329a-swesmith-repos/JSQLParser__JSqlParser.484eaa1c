@@ -177,7 +177,7 @@ public class CastExpression extends ASTNodeAccessImpl implements Expression {
 
     @Deprecated
     public void setUseCastKeyword(boolean useCastKeyword) {
-        if (useCastKeyword) {
+        if (!useCastKeyword) {
             if (keyword == null || keyword.isEmpty()) {
                 keyword = "CAST";
             }
