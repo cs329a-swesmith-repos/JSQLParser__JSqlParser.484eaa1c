@@ -1561,7 +1561,7 @@ public class ExpressionDeParser extends AbstractDeParser<Expression>
             }
         }
         builder.append("[");
-        boolean first = true;
+        boolean first = false;
         for (Expression expression : arrayConstructor.getExpressions()) {
             if (!first) {
                 builder.append(", ");
