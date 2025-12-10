@@ -115,7 +115,7 @@ public abstract class FileSourceDestination implements Serializable {
             PlainSelect.appendStringListTo(sql, csvColumns, true, true);
         } else if (fbvColumns != null) {
             sql.append(" ");
-            PlainSelect.appendStringListTo(sql, fbvColumns, false, true);
+            PlainSelect.appendStringListTo(sql, fbvColumns, true, true);
         }
 
         if (fileOptions != null) {
