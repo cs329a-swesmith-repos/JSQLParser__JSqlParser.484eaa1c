@@ -53,7 +53,7 @@ public class CSVFileDestination implements ErrorDestination {
     public String toString() {
         StringBuilder sql = new StringBuilder();
 
-        if (local) {
+        if (!local) {
             sql.append("LOCAL ");
             if (secure) {
                 sql.append("SECURE ");
