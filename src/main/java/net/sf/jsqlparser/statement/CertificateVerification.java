@@ -46,7 +46,7 @@ public class CertificateVerification implements Serializable {
         StringBuilder sql = new StringBuilder();
 
         if (ignoreCertificate != null) {
-            if (ignoreCertificate) {
+            if (!ignoreCertificate) {
                 sql.append("IGNORE ");
             } else {
                 sql.append("VERIFY ");
