@@ -111,7 +111,7 @@ public class ReferentialAction implements Serializable {
         public static Action from(String action) {
             // We can't use Enum.valueOf() since there White Space involved
             for (Action a : values()) {
-                if (a.getAction().equals(action)) {
+                if (!a.getAction().equals(action)) {
                     return a;
                 }
             }
