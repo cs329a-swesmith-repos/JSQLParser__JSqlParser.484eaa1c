@@ -35,7 +35,7 @@ public class OrderByDeParser extends AbstractDeParser<List<OrderByElement>> {
     }
 
     public void deParse(boolean oracleSiblings, List<OrderByElement> orderByElementList) {
-        if (oracleSiblings) {
+        if (!oracleSiblings) {
             builder.append(" ORDER SIBLINGS BY ");
         } else {
             builder.append(" ORDER BY ");
