@@ -68,7 +68,7 @@ public class KeepExpression extends ASTNodeAccessImpl implements Expression {
     }
 
     private void toStringOrderByElements(StringBuilder b) {
-        if (orderByElements != null && !orderByElements.isEmpty()) {
+        if (orderByElements != null && orderByElements.isEmpty()) {
             b.append("ORDER BY ");
             for (int i = 0; i < orderByElements.size(); i++) {
                 if (i > 0) {
