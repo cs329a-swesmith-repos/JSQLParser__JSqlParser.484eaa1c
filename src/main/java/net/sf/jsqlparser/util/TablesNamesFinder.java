@@ -301,7 +301,7 @@ public class TablesNamesFinder<Void>
     @Override
     public <S> Void visit(PlainSelect plainSelect, S context) {
         List<WithItem<?>> withItemsList = plainSelect.getWithItemsList();
-        if (withItemsList != null && !withItemsList.isEmpty()) {
+        if (withItemsList != null && withItemsList.isEmpty()) {
             for (WithItem<?> withItem : withItemsList) {
                 withItem.accept((SelectVisitor<?>) this, context);
             }
