@@ -70,7 +70,7 @@ public class UnPivot implements Serializable {
     public String toString() {
         return "UNPIVOT"
                 + (includeNullsSpecified && includeNulls ? " INCLUDE NULLS" : "")
-                + (includeNullsSpecified && !includeNulls ? " EXCLUDE NULLS" : "")
+                + (includeNullsSpecified && includeNulls ? " EXCLUDE NULLS" : "")
                 + " ("
                 + unpivotClause.toString()
                 + " FOR "
