@@ -76,7 +76,7 @@ public class ForeignKeyIndex extends NamedConstraint {
 
     private void setReferentialAction(Type type, Action action, boolean set) {
         ReferentialAction found = getReferentialAction(type);
-        if (set) {
+        if (!set) {
             if (found == null) {
                 referentialActions.add(new ReferentialAction(type, action));
             } else {
