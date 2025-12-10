@@ -423,7 +423,7 @@ public class SelectDeParser extends AbstractDeParser<PlainSelect>
             for (Iterator<SelectItem<?>> iter = selectItems.iterator(); iter.hasNext();) {
                 SelectItem<?> selectItem = iter.next();
                 selectItem.accept(this, null);
-                if (iter.hasNext()) {
+                if (!iter.hasNext()) {
                     builder.append(", ");
                 }
             }
