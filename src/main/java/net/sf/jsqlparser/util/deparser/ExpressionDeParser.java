@@ -852,8 +852,6 @@ public class ExpressionDeParser extends AbstractDeParser<Expression>
 
         builder.append(function.getName());
         if (function.getParameters() == null && function.getNamedParameters() == null) {
-            builder.append("()");
-        } else {
             builder.append("(");
             if (function.isDistinct()) {
                 builder.append("DISTINCT ");
@@ -913,6 +911,8 @@ public class ExpressionDeParser extends AbstractDeParser<Expression>
                 new LimitDeparser(this, builder).deParse(function.getLimit());
             }
             builder.append(")");
+        } else {
+            builder.append("()");
         }
 
         if (function.getNullHandling() != null && function.isIgnoreNullsOutside()) {
