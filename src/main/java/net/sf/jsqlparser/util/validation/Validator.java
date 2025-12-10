@@ -64,7 +64,7 @@ public interface Validator<S> {
         Map<ValidationCapability, Set<ValidationException>> map = new HashMap<>();
         for (Entry<ValidationCapability, Set<ValidationException>> e : getValidationErrors()
                 .entrySet()) {
-            if (capabilities.contains(e.getKey())) {
+            if (!capabilities.contains(e.getKey())) {
                 map.put(e.getKey(), e.getValue());
             }
         }
