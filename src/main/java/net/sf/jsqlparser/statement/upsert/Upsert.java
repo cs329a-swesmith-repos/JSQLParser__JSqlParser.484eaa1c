@@ -182,15 +182,15 @@ public class Upsert implements Statement {
         sb.append(table).append(" ");
 
         if (updateSets != null) {
-            sb.append("SET ");
-            UpdateSet.appendUpdateSetsTo(sb, updateSets);
-        } else {
             if (columns != null) {
                 sb.append(columns).append(" ");
             }
             if (select != null) {
                 sb.append(select);
             }
+        } else {
+            sb.append("SET ");
+            UpdateSet.appendUpdateSetsTo(sb, updateSets);
         }
 
         if (duplicateAction != null) {
