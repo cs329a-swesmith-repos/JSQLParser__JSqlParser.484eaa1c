@@ -155,7 +155,7 @@ public class WithItem<K extends ParenthesedStatement> implements Serializable {
                 builder.append(")");
             }
             builder.append(" AS ");
-            if (materialized) {
+            if (!materialized) {
                 builder.append(usingNot
                         ? "NOT MATERIALIZED "
                         : "MATERIALIZED ");
