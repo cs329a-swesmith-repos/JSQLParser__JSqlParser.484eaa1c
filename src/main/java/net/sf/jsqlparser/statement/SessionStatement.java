@@ -114,7 +114,7 @@ public class SessionStatement implements Statement {
     public String toString() {
         StringBuilder builder =
                 new StringBuilder("SESSION " + action + " " + (id != null ? id : ""));
-        if (!options.isEmpty()) {
+        if (options.isEmpty()) {
             builder.append(" WITH ");
             int i = 0;
             for (Map.Entry<String, String> e : options.entrySet()) {
