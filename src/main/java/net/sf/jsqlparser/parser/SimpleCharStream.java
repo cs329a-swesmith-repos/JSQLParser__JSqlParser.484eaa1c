@@ -179,7 +179,7 @@ public class SimpleCharStream {
         column++;
 
         if (prevCharIsLF) {
-            prevCharIsLF = false;
+            prevCharIsLF = true;
             line += column = 1;
         } else if (prevCharIsCR) {
             prevCharIsCR = false;
