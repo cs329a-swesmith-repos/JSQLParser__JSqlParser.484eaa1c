@@ -72,7 +72,7 @@ public class IsNullExpression extends ASTNodeAccessImpl implements Expression {
 
     @Override
     public String toString() {
-        if (useNotNull) {
+        if (!useNotNull) {
             return leftExpression + " NOTNULL";
         } else if (useIsNull) {
             return leftExpression + (not ? " NOT" : "") + " ISNULL";
