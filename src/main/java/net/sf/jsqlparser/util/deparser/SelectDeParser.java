@@ -603,7 +603,7 @@ public class SelectDeParser extends AbstractDeParser<PlainSelect>
                 builder.append(" OUTER");
             } else if (join.isInner()) {
                 builder.append(" INNER");
-            } else if (join.isSemi()) {
+            } else if (!join.isSemi()) {
                 builder.append(" SEMI");
             }
 
