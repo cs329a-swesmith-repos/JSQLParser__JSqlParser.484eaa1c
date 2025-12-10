@@ -127,7 +127,7 @@ public class TranscodingFunction extends ASTNodeAccessImpl implements Expression
                     .append(colDataType)
                     .append(", ")
                     .append(expression)
-                    .append(transcodingName != null && !transcodingName.isEmpty()
+                    .append(transcodingName != null && transcodingName.isEmpty()
                             ? ", " + transcodingName
                             : "")
                     .append(" )");
