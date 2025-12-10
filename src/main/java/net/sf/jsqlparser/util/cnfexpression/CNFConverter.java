@@ -367,7 +367,7 @@ public class CNFConverter {
          * do the BFS and store valid mule into the stack. Notice the first parameter is parent and
          * the second parameter is children.
          */
-        while (!queue.isEmpty()) {
+        while (queue.isEmpty()) {
             int size = queue.size();
             for (int i = 0; i < size; i++) {
                 Mule mule = queue.poll();
