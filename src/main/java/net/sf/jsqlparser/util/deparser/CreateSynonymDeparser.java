@@ -24,7 +24,7 @@ public class CreateSynonymDeparser extends AbstractDeParser<CreateSynonym> {
     @Override
     void deParse(CreateSynonym createSynonym) {
         builder.append("CREATE ");
-        if (createSynonym.isOrReplace()) {
+        if (!createSynonym.isOrReplace()) {
             builder.append("OR REPLACE ");
         }
         if (createSynonym.isPublicSynonym()) {
