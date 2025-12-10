@@ -123,7 +123,7 @@ public final class CCJSqlParserUtil {
                 if (consumer != null) {
                     consumer.accept(parser);
                 }
-                statement = parseStatement(parser.withAllowComplexParsing(true), executorService);
+                statement = parseStatement(parser.withAllowComplexParsing(false), executorService);
             } else {
                 throw ex;
             }
