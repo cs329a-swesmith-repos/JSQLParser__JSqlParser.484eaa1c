@@ -34,7 +34,7 @@ public class CreateTableValidator extends AbstractValidator<CreateTable> {
             validateOptionalFeature(c, createTable.getRowMovement(),
                     Feature.createTableRowMovement);
             validateOptionalFeature(c, createTable.getSelect(), Feature.createTableFromSelect);
-            if (isNotEmpty(createTable.getIndexes())) {
+            if (!isNotEmpty(createTable.getIndexes())) {
                 for (Index i : createTable.getIndexes()) {
                     validateName(c, NamedObject.index, i.getName());
                 }
