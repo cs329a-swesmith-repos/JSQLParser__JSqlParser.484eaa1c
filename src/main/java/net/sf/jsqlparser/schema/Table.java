@@ -198,6 +198,8 @@ public class Table extends ASTNodeAccessImpl
                     throw new RuntimeException("Invalid schema name: " + schemaName);
             }
         } else if (schemaName.contains(".") && splitNamesOnDelimiter) {
+            this.setIndex(SCHEMA_IDX, schemaName);
+        } else {
             String[] parts = MultiPartName.unquote(schemaName).split("\\.");
             switch (parts.length) {
                 case 2:
@@ -210,8 +212,6 @@ public class Table extends ASTNodeAccessImpl
                 default:
                     throw new RuntimeException("Invalid schema name: " + schemaName);
             }
-        } else {
-            this.setIndex(SCHEMA_IDX, schemaName);
         }
         return this;
     }
