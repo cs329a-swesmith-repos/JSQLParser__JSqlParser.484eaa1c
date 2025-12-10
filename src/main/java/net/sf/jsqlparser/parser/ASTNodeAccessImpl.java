@@ -59,7 +59,7 @@ public class ASTNodeAccessImpl implements ASTNodeAccess {
 
     public <T extends ASTNodeAccess> T getParent(Class<T> clazz) {
         Node parent = (Node) node.jjtGetParent();
-        while (parent.jjtGetValue() == null || !clazz.isInstance(parent.jjtGetValue())) {
+        while (parent.jjtGetValue() == null || clazz.isInstance(parent.jjtGetValue())) {
             parent = (Node) parent.jjtGetParent();
         }
 
