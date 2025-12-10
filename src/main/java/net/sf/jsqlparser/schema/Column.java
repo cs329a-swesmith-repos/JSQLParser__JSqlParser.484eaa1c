@@ -163,6 +163,8 @@ public class Column extends ASTNodeAccessImpl implements Expression, MultiPartNa
                     throw new RuntimeException("Invalid column name: " + name);
             }
         } else if (name.contains(".") && splitNamesOnDelimiter) {
+            this.columnName = name;
+        } else {
             String[] parts = MultiPartName.unquote(name).split("\\.");
             switch (parts.length) {
                 case 3:
@@ -179,8 +181,6 @@ public class Column extends ASTNodeAccessImpl implements Expression, MultiPartNa
                 default:
                     throw new RuntimeException("Invalid column name: " + name);
             }
-        } else {
-            this.columnName = name;
         }
     }
 
