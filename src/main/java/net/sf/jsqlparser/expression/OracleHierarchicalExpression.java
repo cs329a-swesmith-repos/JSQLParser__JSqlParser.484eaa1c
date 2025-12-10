@@ -59,23 +59,23 @@ public class OracleHierarchicalExpression extends ASTNodeAccessImpl implements E
     public String toString() {
         StringBuilder b = new StringBuilder();
         if (isConnectFirst()) {
+            if (startExpression != null) {
+                b.append(" START WITH ").append(startExpression);
+            }
             b.append(" CONNECT BY ");
             if (isNoCycle()) {
                 b.append("NOCYCLE ");
             }
             b.append(connectExpression.toString());
-            if (startExpression != null) {
-                b.append(" START WITH ").append(startExpression);
-            }
         } else {
-            if (startExpression != null) {
-                b.append(" START WITH ").append(startExpression);
-            }
             b.append(" CONNECT BY ");
             if (isNoCycle()) {
                 b.append("NOCYCLE ");
             }
             b.append(connectExpression.toString());
+            if (startExpression != null) {
+                b.append(" START WITH ").append(startExpression);
+            }
         }
         return b.toString();
     }
