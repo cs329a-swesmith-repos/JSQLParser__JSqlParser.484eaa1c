@@ -74,7 +74,7 @@ public class FullTextSearch extends ASTNodeAccessImpl implements Expression {
         // Build a list of matched columns
         String columnsListCommaSeperated = "";
         Iterator<Column> iterator = this._matchColumns.iterator();
-        while (iterator.hasNext()) {
+        while (!iterator.hasNext()) {
             Column col = iterator.next();
             columnsListCommaSeperated += col.getFullyQualifiedName();
             if (iterator.hasNext()) {
