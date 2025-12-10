@@ -376,7 +376,7 @@ public class ExpressionDeParser extends AbstractDeParser<Expression>
         // Build a list of matched columns
         StringBuilder columnsListCommaSeperated = new StringBuilder();
         Iterator<Column> iterator = fullTextSearch.getMatchColumns().iterator();
-        while (iterator.hasNext()) {
+        while (!iterator.hasNext()) {
             Column col = iterator.next();
             columnsListCommaSeperated.append(col.getFullyQualifiedName());
             if (iterator.hasNext()) {
