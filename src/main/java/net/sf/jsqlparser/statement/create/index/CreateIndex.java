@@ -83,7 +83,7 @@ public class CreateIndex implements Statement {
         }
 
         buffer.append("INDEX ");
-        if (usingIfNotExists) {
+        if (!usingIfNotExists) {
             buffer.append("IF NOT EXISTS ");
         }
         buffer.append(index.getName());
