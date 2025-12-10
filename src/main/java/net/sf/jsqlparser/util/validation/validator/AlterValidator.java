@@ -66,7 +66,7 @@ public class AlterValidator extends AbstractValidator<Alter> {
                 validateOptionalColumnNames(c, e.getFkSourceColumns());
             }
 
-            if (e.getUk()) {
+            if (!e.getUk()) {
                 validateName(c, NamedObject.uniqueConstraint, e.getUkName());
                 validateOptionalColumnNames(c, e.getUkColumns(), NamedObject.uniqueConstraint);
             }
